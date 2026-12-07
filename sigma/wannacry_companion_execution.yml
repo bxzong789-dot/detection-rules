@@ -1,0 +1,24 @@
+title: WannaCry Companion Executable Execution
+id: 8f3c1a52-6d4e-4b7a-9c21-5e0d7a4b3c11
+status: experimental
+description: Detects execution of the worker and companion executables dropped by WannaCry / WanaCrypt0r 2.0.
+references:
+  - https://github.com/ytisf/theZoo/tree/master/malware/Binaries/Ransomware.WannaCry
+author: bxzong789-dot
+date: 2026/12/07
+tags:
+  - attack.execution
+  - attack.t1204
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\tasksche.exe'
+      - '\taskdl.exe'
+      - '\taskse.exe'
+  condition: selection
+falsepositives:
+  - Very unlikely; the three names are family-specific.
+level: high

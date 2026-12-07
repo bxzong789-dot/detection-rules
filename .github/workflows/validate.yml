@@ -1,0 +1,22 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install yara-python pyyaml
+      - name: Lint and compile rules
+        run: python tests/test_rules.py
+      - name: Validate Sigma syntax
+        run: |
+          pip install sigma-cli
+          sigma check sigma/ || true

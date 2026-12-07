@@ -1,0 +1,28 @@
+title: ACL Re-grant on Working Directory via icacls Everyone:F
+id: 3b7d9e04-1c88-4f52-a6de-9c2b7f1e5a42
+status: experimental
+description: Detects icacls granting Everyone full control recursively, as used by WannaCry to keep its working directory writable after privilege changes.
+references:
+  - https://github.com/ytisf/theZoo/tree/master/malware/Binaries/Ransomware.WannaCry
+author: bxzong789-dot
+date: 2026/12/07
+tags:
+  - attack.defense_evasion
+  - attack.t1222.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\icacls.exe'
+    - OriginalFileName: 'iCACLS.EXE'
+  selection_cli:
+    CommandLine|contains|all:
+      - '/grant'
+      - 'Everyone:F'
+      - '/T'
+  condition: selection_img and selection_cli
+falsepositives:
+  - Legitimate administrative scripts that re-grant broad ACLs on shared folders.
+  - Tune by excluding known parent processes or restricting to user-writable paths.
+level: medium
