@@ -5,14 +5,28 @@ that justifies it. Rules are linted and compiled in CI on every push.
 
 ## Rules
 
-YARA (`yara/`)
+YARA (`yara/`). One file per family. Each rule's `reference` points to the analysis
+directory in [malware-analysis-notes](https://github.com/bxzong789-dot/malware-analysis-notes),
+which holds the evidence behind it.
 
 - `wannacry.yar`
-  - `Ransom_WannaCry_Core_Markers` — high confidence. Key identifier `WNcry@2ol7`
-    combined with the encrypted-file header `WANACRY!` or the worker name
-    `tasksche.exe`.
-  - `Ransom_WannaCry_Resource_Bundle` — medium confidence. Requires 3+ of the
-    `.wnry` resource names and companion executables; for rebuilt droppers.
+  - `Ransom_WannaCry_Core_Markers`: high confidence. Key identifier `WNcry@2ol7`
+    plus the encrypted-file header `WANACRY!` or the worker name `tasksche.exe`.
+  - `Ransom_WannaCry_Resource_Bundle`: medium confidence. Needs 3 or more of the
+    `.wnry` resource names and companion executables. For rebuilt droppers.
+- `njrat.yar`
+  - `Backdoor_njRAT_2026_Core`: high confidence, campaign-level (wipbet594 C2).
+  - `Backdoor_njRAT_Stub_Config_Strings`: medium confidence, family-level stub strings.
+- `rust_clr_loader.yar`
+  - `RustCLRLoaderStub_BatCloak_2026`: medium confidence. Rust CLR-hosting loader
+    builder. Does not identify the payload family.
+- `solaris_loader.yar`
+  - `SolarisLoader_XorEncodedConfigStrings`: medium confidence, family-level. Matches
+    single-byte-XOR protocol strings with any key.
+  - `SolarisLoader_StonemillMasquerade_DecoyImports`: low confidence, build-level.
+- `atom_stealer.yar`
+  - `Stealer_AtomStealer_DotNet_Namespaces`: high confidence, family-level.
+  - `Stealer_AtomStealer_Build_84ZMURW7`: high confidence, build-level (operator config).
 
 Sigma (`sigma/`)
 
@@ -23,7 +37,10 @@ Sigma (`sigma/`)
 
 ## Validation
 
-True-positive / true-negative run on 2026-12-07 (`yara-python 4.5.4`):
+Full-corpus regression of all YARA rules (33 files, hit matrix, near misses, drift
+against the analysis notes): [`REGRESSION.md`](REGRESSION.md).
+
+Original WannaCry true-positive / true-negative run on 2026-12-07 (`yara-python 4.5.4`):
 
 ```
 WannaCry dropper (ed01ebfb…e41aa)   both rules

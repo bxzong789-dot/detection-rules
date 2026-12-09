@@ -1,4 +1,9 @@
 /*
+   Synced from repo-a: https://github.com/bxzong789-dot/malware-analysis-notes/tree/main/samples/wannacry-2017/rules/wannacry.yar
+   Canonical analysis, evidence and validation notes live there.
+*/
+
+/*
    WannaCry / WanaCrypt0r 2.0 - PE detection rules
    Built from static analysis of sample ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa
    Author: bxzong789-dot
@@ -9,10 +14,11 @@
 rule Ransom_WannaCry_Core_Markers
 {
     meta:
+        reference   = "https://github.com/bxzong789-dot/malware-analysis-notes/tree/main/samples/wannacry-2017"
         description = "WannaCry PE payload: key identifier plus encrypted-file header"
         author      = "bxzong789-dot"
         date        = "2026-12-07"
-        reference   = "https://github.com/ytisf/theZoo/tree/master/malware/Binaries/Ransomware.WannaCry"
+        source      = "https://github.com/ytisf/theZoo/tree/master/malware/Binaries/Ransomware.WannaCry"
         hash        = "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa"
         family      = "WannaCry"
         confidence  = "high"
@@ -35,10 +41,11 @@ rule Ransom_WannaCry_Core_Markers
 rule Ransom_WannaCry_Resource_Bundle
 {
     meta:
+        reference   = "https://github.com/bxzong789-dot/malware-analysis-notes/tree/main/samples/wannacry-2017"
         description = "WannaCry dropper: multi-language .wnry resource bundle and companion executables"
         author      = "bxzong789-dot"
         date        = "2026-12-07"
-        reference   = "https://github.com/ytisf/theZoo/tree/master/malware/Binaries/Ransomware.WannaCry"
+        source      = "https://github.com/ytisf/theZoo/tree/master/malware/Binaries/Ransomware.WannaCry"
         family      = "WannaCry"
         confidence  = "medium"
         false_positives = "Other WanaCrypt0r builds; verify .rsrc entropy > 7.5"
