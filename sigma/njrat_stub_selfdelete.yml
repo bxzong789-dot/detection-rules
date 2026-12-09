@@ -1,0 +1,25 @@
+title: njRAT-Style Delayed Self-Delete via cmd.exe
+id: 36868c72-5ab6-4241-957a-60b25144b5c8
+status: experimental
+description: Detects the njRAT stub's run-then-self-delete command line (cmd.exe /C Y /N /D Y /T 1 & Del "<path>"), which waits about one second and then deletes the original executable.
+references:
+  - https://bazaar.abuse.ch/sample/f9e7d9c511a4c8677973ed88cbc13ad9aac791e6aec66689be1ea5dc8520cb65/
+  - https://github.com/bxzong789-dot/malware-analysis-notes/tree/main/samples/njrat-2026
+author: bxzong789-dot
+date: 2026/12/08
+tags:
+  - attack.defense_evasion
+  - attack.t1070.004
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains|all:
+      - 'cmd.exe /C'
+      - '/T 1'
+      - '& Del "'
+  condition: selection
+falsepositives:
+  - Legitimate software self-cleanup batch commands that delay and then delete their own executable.
+level: low

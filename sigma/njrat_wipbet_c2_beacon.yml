@@ -1,0 +1,22 @@
+title: njRAT wipbet594 Campaign C2 Connection
+id: e158cf42-40c1-4603-a0ea-1f56195dc1e7
+status: experimental
+description: Detects network connections to subdomains of wipbet594.com, the C2 host (m.wipbet594.com, with www/c2/backdoor prefixes) recovered from the configuration block of an njRAT 0.7d stub.
+references:
+  - https://bazaar.abuse.ch/sample/f9e7d9c511a4c8677973ed88cbc13ad9aac791e6aec66689be1ea5dc8520cb65/
+  - https://github.com/bxzong789-dot/malware-analysis-notes/tree/main/samples/njrat-2026
+author: bxzong789-dot
+date: 2026/12/08
+tags:
+  - attack.command_and_control
+  - attack.t1071
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    DestinationHostname|endswith: '.wipbet594.com'
+  condition: selection
+falsepositives:
+  - Ownership and current use of wipbet594.com were not verified (static analysis only, no DNS or network lookups). If the domain is re-registered or serves unrelated content, ordinary visits will match.
+level: medium
