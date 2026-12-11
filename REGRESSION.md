@@ -98,6 +98,15 @@ fresh `push` run for the new HEAD. Its id and conclusion are recorded below in a
 follow-up commit. Locally, `python tests/test_rules.py` passes:
 `OK: 6 yara file(s), 4 sigma file(s)`.
 
+**CI run 48836537244: success.** The run was triggered by the `push` of `1b19a6e`. It
+was created 2026-12-11T17:27:56Z (2 s after the push) and completed 2026-12-11T17:28:14Z.
+Every step succeeded. `Lint and compile rules` printed `OK: 6 yara file(s), 4 sigma file(s)`.
+`Validate Sigma syntax` (`sigma check`, non-blocking because of `|| true`) printed
+`Found 0 errors, 0 condition errors and 3 issues`. Those 3 issues are advisory and are
+not addressed in this run. This is the first completed run since 2026-12-07 (`cc0ff8a`).
+The 2026-12-08 run for `a88f45f` (48184955990) is still listed as `queued` and was not
+touched.
+
 ---
 
 ## 2026-12-08: first full regression after consolidation
