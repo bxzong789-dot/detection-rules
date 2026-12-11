@@ -27,6 +27,13 @@ which holds the evidence behind it.
 - `atom_stealer.yar`
   - `Stealer_AtomStealer_DotNet_Namespaces`: high confidence, family-level.
   - `Stealer_AtomStealer_Build_84ZMURW7`: high confidence, build-level (operator config).
+- `mops_stealer.yar`
+  - `MAL_MopsStealer_Strenc_Structure`: medium confidence, family candidate. Needs an
+    x64 KERNEL32-only PE with a `.strenc` section and the string-decoder code pattern.
+  - `MAL_MopsStealer_Build_fa294a9c`: high confidence, build-level (version info + AES key).
+  - `HUNT_RuntimeBroker_VersionInfo_Unsigned`: medium confidence, generic hunt. The version
+    info claims RuntimeBroker but the file is unsigned. Also hits AtomStealer, which uses
+    the same disguise.
 
 Sigma (`sigma/`)
 
@@ -34,11 +41,16 @@ Sigma (`sigma/`)
   `taskdl.exe`, `taskse.exe` (T1204).
 - `wannacry_acl_regrant.yml` — `icacls /grant Everyone:F /T` (T1222.001). Medium
   level; documented false positives are administrative scripts.
+- `njrat_wipbet_c2_beacon.yml` — network connection to the wipbet594 campaign C2
+  (T1095). Medium level.
+- `njrat_stub_selfdelete.yml` — njRAT-style delayed self-delete through `cmd.exe`
+  (T1070.004). Low level.
 
 ## Validation
 
 Full-corpus regression of all YARA rules (33 files, hit matrix, near misses, drift
-against the analysis notes): [`REGRESSION.md`](REGRESSION.md).
+against the analysis notes and against earlier runs): [`REGRESSION.md`](REGRESSION.md).
+Runs so far: 2026-12-08 (5 files, 9 rules) and 2026-12-11 (6 files, 12 rules).
 
 Original WannaCry true-positive / true-negative run on 2026-12-07 (`yara-python 4.5.4`):
 
